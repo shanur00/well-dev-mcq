@@ -1,0 +1,1455 @@
+<title>WellDev TSE Preliminary MCQ 2024 — Questions &amp; Answers</title>
+<style>
+  :root {
+    --canvas: #ffffff;
+    --canvas-subtle: #f6f8fa;
+    --canvas-inset: #eef1f4;
+    --fg: #1f2328;
+    --fg-muted: #59636e;
+    --border: #d1d9e0;
+    --border-muted: #e4e8ec;
+    --accent: #0969da;
+    --accent-subtle: #ddf4ff;
+    --success: #1a7f37;
+    --success-subtle: #dafbe1;
+    --success-border: #b4e6c2;
+    --mono-badge-bg: #eaeef2;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas-inset);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 20px 96px;
+  }
+  .sheet {
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px clamp(20px, 5vw, 64px);
+  }
+
+  h1, h2, h3 { text-wrap: balance; font-weight: 600; }
+  h1 {
+    font-size: 1.9rem;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border);
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    margin: 0 0 20px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 2em;
+    background: var(--mono-badge-bg);
+    color: var(--fg-muted);
+    border: 1px solid var(--border);
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    margin: 2.6em 0 0.8em;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--border-muted);
+  }
+  h2:first-of-type { margin-top: 1.6em; }
+  h2 .cat-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65em;
+    font-weight: 500;
+    color: var(--fg-muted);
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  nav.toc {
+    background: var(--canvas-subtle);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 22px;
+    margin: 0 0 28px;
+  }
+  nav.toc summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  nav.toc ol {
+    columns: 3;
+    -webkit-columns: 3;
+    gap: 24px;
+    margin: 14px 0 4px;
+    padding-left: 1.2em;
+    font-size: 0.9rem;
+  }
+  nav.toc li { break-inside: avoid; margin-bottom: 4px; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  a { color: var(--accent); }
+
+  .question {
+    padding: 18px 0;
+    border-bottom: 1px dashed var(--border-muted);
+    scroll-margin-top: 16px;
+  }
+  .question:last-child { border-bottom: none; }
+  .q-text {
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .num-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background: var(--mono-badge-bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 7px;
+    margin-right: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  .choices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .choices li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 6px 10px;
+    border: 1px solid var(--border-muted);
+    border-radius: 6px;
+    background: var(--canvas-subtle);
+  }
+  .choices .letter {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    color: var(--fg-muted);
+    min-width: 1.2em;
+  }
+
+  figure.fig {
+    margin: 10px 0 14px;
+    text-align: center;
+  }
+  .fig-img {
+    max-width: 420px;
+    width: 100%;
+    display: inline-block;
+    background: var(--canvas-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  figure.fig figcaption {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin-top: 6px;
+  }
+
+  pre {
+    background: var(--canvas-subtle);
+    border: 1px solid var(--border-muted);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+  :not(pre) > code {
+    background: var(--mono-badge-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+  }
+
+  details.answer-drop {
+    margin-top: 12px;
+    border: 1px solid var(--border-muted);
+    border-radius: 6px;
+    background: var(--canvas-subtle);
+    padding: 2px 14px;
+  }
+  details.answer-drop summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 9px 0;
+    user-select: none;
+  }
+  details.answer-drop summary:hover { text-decoration: underline; }
+  details.answer-drop[open] summary { padding-bottom: 6px; }
+  details.answer-drop .drop-body { padding: 2px 0 14px; }
+  .correct-chip {
+    display: inline-block;
+    background: var(--success-subtle);
+    color: var(--success);
+    border: 1px solid var(--success-border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin: 2px 0 8px;
+  }
+  .explanation {
+    margin: 0;
+    color: var(--fg);
+  }
+  .explanation code { white-space: nowrap; }
+
+  footer {
+    text-align: center;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+
+  #top-link {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--canvas);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 2em;
+    padding: 8px 14px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  #top-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 900px) {
+    nav.toc ol { columns: 2; }
+  }
+  @media (max-width: 600px) {
+    nav.toc ol { columns: 1; }
+    .sheet { padding: 28px 16px; }
+  }
+</style>
+
+<div class="page" id="top">
+  <div class="sheet">
+
+    <h1>Trainee Software Engineer (TSE) Test</h1>
+    <p class="subtitle">WellDev Ltd. — Preliminary MCQ, 2024 · Google Forms quiz, 12 pages</p>
+    <div class="badges">
+      <span class="badge">64 questions</span>
+      <span class="badge">11 categories</span>
+      <span class="badge">answer + explanation under each question</span>
+    </div>
+
+    <p>Each question has the correct answer and a short explanation in a dropdown right underneath it — click <strong>Show answer</strong> to reveal it.</p>
+
+    <details class="toc">
+      <summary>Contents — jump to a category</summary>
+      <ol>
+        <li><a href="#cat-analytical">Analytical Abilities</a> (1–4)</li>
+        <li><a href="#cat-api">API's</a> (5–10)</li>
+        <li><a href="#cat-database">Database</a> (11–15)</li>
+        <li><a href="#cat-ds">Data Structure</a> (16–22)</li>
+        <li><a href="#cat-oop">OOP</a> (23–29)</li>
+        <li><a href="#cat-algo">Algorithm</a> (30–36)</li>
+        <li><a href="#cat-design">Design Pattern</a> (37–41)</li>
+        <li><a href="#cat-net">Networking</a> (42–46)</li>
+        <li><a href="#cat-math">Simple Math Problems</a> (47–51)</li>
+        <li><a href="#cat-gk">General Knowledge</a> (52–56)</li>
+        <li><a href="#cat-prog">Programming</a> (57–64)</li>
+      </ol>
+    </details>
+
+    <!-- ===================== QUESTIONS + ANSWERS ===================== -->
+
+    <h2 id="cat-analytical">Analytical Abilities <span class="cat-tag">Q1–Q4</span></h2>
+
+    <div class="question" id="q1">
+      <p class="q-text"><span class="num-badge">1</span> Suppose you have 10 balls in a jar. 5 of them are red and 5 of them are white. If you pick randomly, minimum how many balls you have to pick to get at least 3 same color balls in the worst case?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 3</li>
+        <li><span class="letter">B</span> 4</li>
+        <li><span class="letter">C</span> 5</li>
+        <li><span class="letter">D</span> 6</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 5</p>
+          <p class="explanation">In the worst case you could draw 2 red and 2 white (4 balls total) without yet having 3 of any single color. The 5th ball drawn is guaranteed to be either red or white, completing a set of 3 of that color.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q2">
+      <p class="q-text"><span class="num-badge">2</span> In the following figure, the rectangle represents Physicians, circle represents Racers, triangle represents Writers and square represents Mothers. Which set of letters represents Mothers who are not Racers?</p>
+      <figure class="fig">
+        <img class="fig-img" src="img-1.PNG" alt="Venn diagram: rectangle = Physicians, triangle = Writers, square = Mothers, circle = Racers, with overlapping regions labeled A through I">
+        <figcaption>Rectangle = Physicians · Triangle = Writers · Square = Mothers · Circle = Racers</figcaption>
+      </figure>
+      <ul class="choices">
+        <li><span class="letter">A</span> FGH</li>
+        <li><span class="letter">B</span> ECA</li>
+        <li><span class="letter">C</span> DFG</li>
+        <li><span class="letter">D</span> DGFI</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: DFG</p>
+          <p class="explanation">Mothers = square = {D, F, G, H}. Racers = circle = {H, I}. Removing the overlap with Racers (H) from the Mothers set leaves {D, F, G}.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q3">
+      <p class="q-text"><span class="num-badge">3</span> Find the number of triangles in the given figure?</p>
+      <figure class="fig">
+        <img class="fig-img" src="img-2.PNG" alt="Five-pointed star (pentagram) drawn as a single continuous outline">
+      </figure>
+      <ul class="choices">
+        <li><span class="letter">A</span> 5</li>
+        <li><span class="letter">B</span> 8</li>
+        <li><span class="letter">C</span> 9</li>
+        <li><span class="letter">D</span> 10</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 10</p>
+          <p class="explanation">A pentagram has 5 small "point" triangles at its tips, plus 5 larger triangles formed by each point together with the two adjacent sides of the inner pentagon — 5 + 5 = 10 triangles in total.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q4">
+      <p class="q-text"><span class="num-badge">4</span> Anik and Sazid are two shopkeepers who sit side by side. Polok goes to Sazid's shop and asks for a product which costs 300 TK. Sazid also bought this for 300 TK previously. Polok gave Sazid a 1000 TAKA note but due to lack of changes Sazid went to Anik's shop, got the change from Anik and kept 300 for himself and returned 700 TK to Polok. Later Anik comes to Sazid with the 1000 TAKA note saying "this note is duplicate bro!" and takes his money back. How much loss did Sazid face?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 700 TK</li>
+        <li><span class="letter">B</span> 1000 TK</li>
+        <li><span class="letter">C</span> 1300 TK</li>
+        <li><span class="letter">D</span> 0 TK</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 1000 TK</p>
+          <p class="explanation">Trace the cash only (the sale of the item itself nets to zero, since Polok paid full price for it via Anik's change). Sazid borrowed 1000 real TK from Anik against the note, paid 700 back to Polok and kept 300 as the item's price — so far he's even. But once the note is exposed as fake, Sazid has to repay Anik the full 1000 TK with nothing to show for it. That uncompensated 1000 TK — the 300 TK cost of the item plus the 700 TK change he'd already handed to Polok — is Sazid's net loss.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-api">API's <span class="cat-tag">Q5–Q10</span></h2>
+
+    <div class="question" id="q5">
+      <p class="q-text"><span class="num-badge">5</span> You're designing an API for WellDev, a recruitment management system, and there is a need to modify the job titles of posted positions. Which HTTP method is most appropriate for this specific update operation?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> GET</li>
+        <li><span class="letter">B</span> POST</li>
+        <li><span class="letter">C</span> PUT</li>
+        <li><span class="letter">D</span> PATCH</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: PATCH</p>
+          <p class="explanation">Changing just the job title is a partial update to one field, which is exactly what PATCH is designed for — PUT would imply replacing the entire job-posting resource.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q6">
+      <p class="q-text"><span class="num-badge">6</span> What is the difference between <em>PUT</em> and <em>PATCH</em> methods in REST API?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> PUT is used for creating resources, while PATCH is used for updating resources</li>
+        <li><span class="letter">B</span> PUT updates the entire resource, while PATCH updates only specific fields of a resource</li>
+        <li><span class="letter">C</span> PUT requires authentication, while PATCH does not</li>
+        <li><span class="letter">D</span> PUT is idempotent, while PATCH is not</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: PUT updates the entire resource, while PATCH updates only specific fields of a resource</p>
+          <p class="explanation">PUT is a full replacement of the resource representation; PATCH applies a partial modification to only the fields included in the request.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q7">
+      <p class="q-text"><span class="num-badge">7</span> When designing a RESTful API, what is the significance of the HTTP status code 429?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> It indicates that the requested resource has been permanently moved to a different URI.</li>
+        <li><span class="letter">B</span> It signifies that the request has been successfully processed and the response is available in the response body.</li>
+        <li><span class="letter">C</span> It is used to inform the client that the server is not prepared to handle the request due to too many requests being made, indicating rate limiting or throttling.</li>
+        <li><span class="letter">D</span> It represents an internal server error, typically a 500-series status code.</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: It informs the client the server is rejecting the request due to too many requests (rate limiting / throttling)</p>
+          <p class="explanation">429 "Too Many Requests" is the standard status for signaling that a client has exceeded a rate limit and should back off, typically alongside a <code>Retry-After</code> header.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q8">
+      <p class="q-text"><span class="num-badge">8</span> When designing an API, what are the key advantages of implementing rate limiting and throttling mechanisms?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Protecting sensitive user data from unauthorized access.</li>
+        <li><span class="letter">B</span> Ensuring that API endpoints are always available and responsive.</li>
+        <li><span class="letter">C</span> Reducing the need for proper authentication and authorization.</li>
+        <li><span class="letter">D</span> Enhancing the clarity and simplicity of API documentation.</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Ensuring that API endpoints are always available and responsive</p>
+          <p class="explanation">By capping how much traffic any single client can send, rate limiting protects shared capacity so the service keeps responding for everyone, even under heavy or abusive load.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q9">
+      <p class="q-text"><span class="num-badge">9</span> In the context of RESTful APIs, what does the HTTP status code "410 Gone" indicate?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> The request has been successfully processed</li>
+        <li><span class="letter">B</span> The resource has moved temporarily to a different URL</li>
+        <li><span class="letter">C</span> The resource is no longer available at the requested URL, and it won't be available in the future</li>
+        <li><span class="letter">D</span> The server encountered an error while processing the request</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: The resource is no longer available at the requested URL, and it won't be available in the future</p>
+          <p class="explanation">Unlike 404 (which is non-committal about whether the resource might return), 410 explicitly asserts permanent removal — useful for telling clients to stop retrying or de-index the URL.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q10">
+      <p class="q-text"><span class="num-badge">10</span> What is the primary difference between SOAP and RESTful APIs?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> SOAP is protocol-agnostic, while REST is based on HTTP</li>
+        <li><span class="letter">B</span> REST uses XML for data exchange, while SOAP uses JSON</li>
+        <li><span class="letter">C</span> SOAP is stateless, while REST allows for stateful interactions</li>
+        <li><span class="letter">D</span> REST supports only synchronous communication, while SOAP supports both synchronous and asynchronous communication</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: SOAP is protocol-agnostic, while REST is based on HTTP</p>
+          <p class="explanation">SOAP messages can be transported over HTTP, SMTP, TCP and more, whereas REST is an architectural style built specifically around HTTP's verbs and semantics. (The other options invert real facts: SOAP uses XML not JSON, REST is the stateless one, and SOAP — not REST — is the one with mature async/WS-* support.)</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-database">Database <span class="cat-tag">Q11–Q15</span></h2>
+
+    <div class="question" id="q11">
+      <p class="q-text"><span class="num-badge">11</span> Which replication model is most suitable for scenarios where different geographic regions need to update the same dataset independently?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Snapshot Replication</li>
+        <li><span class="letter">B</span> Master-Slave Replication</li>
+        <li><span class="letter">C</span> Multi-Master Replication</li>
+        <li><span class="letter">D</span> Query Replication</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Multi-Master Replication</p>
+          <p class="explanation">Multi-master lets more than one node accept writes independently and then propagate/reconcile changes, which is exactly what's needed when separate regions must update the same data without funneling through one master.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q12">
+      <p class="q-text"><span class="num-badge">12</span> Which of the following is the column in structure of index?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> search key</li>
+        <li><span class="letter">B</span> data reference</li>
+        <li><span class="letter">C</span> Both a and b</li>
+        <li><span class="letter">D</span> none of the above</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Both a and b</p>
+          <p class="explanation">A classic index entry is a (search key, data reference) pair: the key value used to search, plus a pointer to where the actual record lives.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q13">
+      <p class="q-text"><span class="num-badge">13</span> Which join is equivalent to Cartesian Product?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Inner Join</li>
+        <li><span class="letter">B</span> Outer Join</li>
+        <li><span class="letter">C</span> Cross Join</li>
+        <li><span class="letter">D</span> Natural Join</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Cross Join</p>
+          <p class="explanation">A CROSS JOIN pairs every row of one table with every row of the other with no join condition — the literal Cartesian Product.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q14">
+      <p class="q-text"><span class="num-badge">14</span> Which of the following is a common characteristic of NoSQL databases?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> They exclusively use the SQL query language</li>
+        <li><span class="letter">B</span> They can handle unstructured and semi-structured data efficiently</li>
+        <li><span class="letter">C</span> They are primarily used for traditional relational data modeling</li>
+        <li><span class="letter">D</span> They are best suited for highly structured data</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: They can handle unstructured and semi-structured data efficiently</p>
+          <p class="explanation">NoSQL stores (document, key-value, column, graph) are designed for flexible schemas, which is precisely why they suit unstructured or semi-structured data better than rigid relational tables.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q15">
+      <p class="q-text"><span class="num-badge">15</span> The 'Having' clause does which of the following:</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> acts like a WHERE clause but is used for groups rather than rows.</li>
+        <li><span class="letter">B</span> acts like a WHERE clause but is used for rows rather than columns.</li>
+        <li><span class="letter">C</span> acts like a WHERE clause but is used for columns rather than groups.</li>
+        <li><span class="letter">D</span> acts EXACTLY like a WHERE clause.</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Acts like a WHERE clause but is used for groups rather than rows</p>
+          <p class="explanation">WHERE filters individual rows before grouping; HAVING filters the aggregated groups produced by GROUP BY.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-ds">Data Structure <span class="cat-tag">Q16–Q22</span></h2>
+
+    <div class="question" id="q16">
+      <p class="q-text"><span class="num-badge">16</span> In a binary tree, the root node has two child nodes and the left child node also has two child nodes. Is it a full binary tree or Complete Binary tree?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Full binary tree.</li>
+        <li><span class="letter">B</span> Complete Binary tree.</li>
+        <li><span class="letter">C</span> Both.</li>
+        <li><span class="letter">D</span> None of them.</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Both</p>
+          <p class="explanation">With root + 2 children + the left child's 2 children (5 nodes, right child a leaf), every node has either 0 or 2 children — satisfying "full" — and those 5 nodes exactly fill the tree level-by-level, left to right, with no gaps before the last node — satisfying "complete" too. This particular shape happens to qualify as both.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q17">
+      <p class="q-text"><span class="num-badge">17</span> Inserting an item into the stack when the stack is not full is called ............. Operation and deletion of items from the stack, when the stack is not empty is called ...........operation.</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> push, pop</li>
+        <li><span class="letter">B</span> pop, push</li>
+        <li><span class="letter">C</span> insert, delete</li>
+        <li><span class="letter">D</span> delete, insert</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: push, pop</p>
+          <p class="explanation">By stack terminology, adding an item is a "push" and removing the top item is a "pop".</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q18">
+      <p class="q-text"><span class="num-badge">18</span> In WellDev, you are tasked with storing information about millions of products, each with a unique identifier (product ID). You frequently need to retrieve product details by their IDs to ensure efficient user interactions. Which data structure would be most advantageous for this scenario?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Hash Map</li>
+        <li><span class="letter">B</span> Linked List</li>
+        <li><span class="letter">C</span> Binary Search Tree</li>
+        <li><span class="letter">D</span> Queue</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Hash Map</p>
+          <p class="explanation">A hash map gives average O(1) lookup, insert, and update by key, which is exactly the access pattern described (fetch product details directly by product ID).</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q19">
+      <p class="q-text"><span class="num-badge">19</span> Consider a complete binary tree where the left and the right subtrees of the root are max-heaps. The lower bound for the number of operations to convert the tree to a heap is</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Ω(logn)</li>
+        <li><span class="letter">B</span> Ω(n)</li>
+        <li><span class="letter">C</span> Ω(nlogn)</li>
+        <li><span class="letter">D</span> Ω(n2)</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Ω(logn)</p>
+          <p class="explanation">Once the new root is placed above two valid max-heaps, restoring the heap property only requires sifting the root down along one path — proportional to the tree's height, i.e. Ω(log n) at minimum.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q20">
+      <p class="q-text"><span class="num-badge">20</span> Which of the following is false about a Heap?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Every Heap is a complete binary tree</li>
+        <li><span class="letter">B</span> Time complexity for building a Heap from an array is O(n)</li>
+        <li><span class="letter">C</span> In a min heap, the value of each parent node is greater than or equal to its child nodes</li>
+        <li><span class="letter">D</span> Both b &amp; c</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: "In a min heap, the value of each parent node is greater than or equal to its child nodes" — this is the false one</p>
+          <p class="explanation">It's backwards: in a min-heap every parent must be less than or equal to its children (the minimum sits at the root), not greater than or equal. The other two statements (complete tree shape, O(n) build time) are true, so the false one stands alone.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q21">
+      <p class="q-text"><span class="num-badge">21</span> How many spanning trees can be formed from a complete graph with 5 vertices?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 15</li>
+        <li><span class="letter">B</span> 2</li>
+        <li><span class="letter">C</span> 75</li>
+        <li><span class="letter">D</span> 125</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 125</p>
+          <p class="explanation">By Cayley's formula, a complete graph on n vertices has n<sup>n-2</sup> spanning trees. For n = 5: 5<sup>3</sup> = 125.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q22">
+      <p class="q-text"><span class="num-badge">22</span> The order of an internal node in a B+ tree index is the maximum number of children it can have. Suppose that a child pointer takes 6 bytes, the search field value takes 14 bytes, and the block size is 512 bytes. What is the order of the internal node?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 24</li>
+        <li><span class="letter">B</span> 25</li>
+        <li><span class="letter">C</span> 26</li>
+        <li><span class="letter">D</span> 27</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 26</p>
+          <p class="explanation">An internal node with order <em>p</em> holds <em>p</em> child pointers and <em>p</em>−1 keys, so 6p + 14(p−1) ≤ 512 → 20p ≤ 526 → p ≤ 26.3. The largest integer order that fits is 26.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-oop">OOP <span class="cat-tag">Q23–Q29</span></h2>
+
+    <div class="question" id="q23">
+      <p class="q-text"><span class="num-badge">23</span> Suppose, there is a class A with method writeHelloWorld(), two other classes B and C inherits this class A and both overrides the method. Another class D, inherits both B and C. Now If an object of class D calls the method writeHelloWorld() which implementation of the method will be called?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Class A.</li>
+        <li><span class="letter">B</span> Class B.</li>
+        <li><span class="letter">C</span> Class C.</li>
+        <li><span class="letter">D</span> Class B &amp; C</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Class B &amp; C (ambiguous)</p>
+          <p class="explanation">This is the classic "diamond problem": D inherits two different overrides of writeHelloWorld() through B and C, so a call on a D object is ambiguous between them. In a language that allows this shape (e.g. C++ multiple inheritance), the compiler flags it as an error unless D itself overrides the method or virtual inheritance is used to disambiguate — it's never a clean, unambiguous call to just one of B or C.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q24">
+      <p class="q-text"><span class="num-badge">24</span> Identify the incorrect constructor type?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Friend Constructor</li>
+        <li><span class="letter">B</span> Copy Constructor</li>
+        <li><span class="letter">C</span> Parameterized Constructor</li>
+        <li><span class="letter">D</span> Default Constructor</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Friend Constructor</p>
+          <p class="explanation">"Friend" describes a function/class granted access to another class's private members — it is not a constructor category. The standard constructor types are default, parameterized, and copy constructors.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q25">
+      <p class="q-text"><span class="num-badge">25</span> What is the role of access modifiers in encapsulation?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> To control the visibility and accessibility of class members</li>
+        <li><span class="letter">B</span> To establish relationships between classes</li>
+        <li><span class="letter">C</span> To specify the names of attributes and methods</li>
+        <li><span class="letter">D</span> To define the order in which methods are executed</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: To control the visibility and accessibility of class members</p>
+          <p class="explanation">public/private/protected (and friends) exist to decide which members can be seen or used from outside the class, which is the core mechanism behind encapsulation.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q26">
+      <p class="q-text"><span class="num-badge">26</span> Choose the option below which is shown by function overriding.</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Polymorphism</li>
+        <li><span class="letter">B</span> Abstraction</li>
+        <li><span class="letter">C</span> Inheritance</li>
+        <li><span class="letter">D</span> Encapsulation</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Polymorphism</p>
+          <p class="explanation">Overriding lets a subclass supply its own behavior for a method invoked through a common base type/interface — the essence of runtime polymorphism.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q27">
+      <p class="q-text"><span class="num-badge">27</span> Total types of polymorphism in C++ are?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 1</li>
+        <li><span class="letter">B</span> 2</li>
+        <li><span class="letter">C</span> 3</li>
+        <li><span class="letter">D</span> 4</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 2</p>
+          <p class="explanation">C++ recognizes compile-time polymorphism (function/operator overloading) and run-time polymorphism (virtual functions/overriding).</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q28">
+      <p class="q-text"><span class="num-badge">28</span> Which among the following is safe?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Upcasting</li>
+        <li><span class="letter">B</span> Downcasting</li>
+        <li><span class="letter">C</span> Both upcasting and downcasting</li>
+        <li><span class="letter">D</span> If upcasting is safe then downcasting is not, and vice versa</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Upcasting</p>
+          <p class="explanation">Treating a derived-class object as its base type (upcasting) always works because every derived object is a base object. Downcasting reverses that assumption and can fail at runtime, so it needs an explicit cast or a runtime check (e.g. <code>dynamic_cast</code>).</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q29">
+      <p class="q-text"><span class="num-badge">29</span> What is the primary advantage of composition over inheritance in OOP?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Composition promotes code reusability.</li>
+        <li><span class="letter">B</span> Composition provides a stronger "is-a" relationship between classes.</li>
+        <li><span class="letter">C</span> Composition allows for more flexibility and reduces coupling.</li>
+        <li><span class="letter">D</span> Composition simplifies the design of complex class hierarchies.</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Composition allows for more flexibility and reduces coupling</p>
+          <p class="explanation">Composing behavior from smaller objects avoids locking classes into rigid, deep inheritance hierarchies, so behavior can be swapped or recombined more freely at runtime.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-algo">Algorithm <span class="cat-tag">Q30–Q36</span></h2>
+
+    <div class="question" id="q30">
+      <p class="q-text"><span class="num-badge">30</span> What is the time complexity of searching for an element in an unsorted array with 'n' elements?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> O(n)</li>
+        <li><span class="letter">B</span> O(log n)</li>
+        <li><span class="letter">C</span> O(1)</li>
+        <li><span class="letter">D</span> O(n^2)</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: O(n)</p>
+          <p class="explanation">With no ordering to exploit, the worst case requires checking every one of the n elements.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q31">
+      <p class="q-text"><span class="num-badge">31</span> In an unsorted array of length 7, all the elements on the left side of the 4th element are lesser than it and the elements on the right side of the 4th element are greater. In such a scenario, which sorting algorithm would be the best choice in terms of both time complexity and space complexity?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Insertion sort</li>
+        <li><span class="letter">B</span> Quick sort</li>
+        <li><span class="letter">C</span> Bubble sort</li>
+        <li><span class="letter">D</span> Merge sort</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Quick sort</p>
+          <p class="explanation">The described array is already partitioned exactly as quicksort's partition step would leave it around the 4th element as pivot. Quicksort can exploit this in-place with O(n log n) average time and O(log n) space, without merge sort's extra O(n) auxiliary array.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q32">
+      <p class="q-text"><span class="num-badge">32</span> What is the average case time complexity of binary search using recursion?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> O(nlogn)</li>
+        <li><span class="letter">B</span> O(logn)</li>
+        <li><span class="letter">C</span> O(n)</li>
+        <li><span class="letter">D</span> O(n2)</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: O(logn)</p>
+          <p class="explanation">Each comparison halves the remaining search space, giving logarithmic time whether implemented recursively or iteratively.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q33">
+      <p class="q-text"><span class="num-badge">33</span> Which sorting algorithm is most efficient for sorting a linked list?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Quick Sort</li>
+        <li><span class="letter">B</span> Merge Sort</li>
+        <li><span class="letter">C</span> Bubble Sort</li>
+        <li><span class="letter">D</span> Selection Sort</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Merge Sort</p>
+          <p class="explanation">Merge sort only needs sequential access (no random indexing), so it merges linked-list nodes in place in O(n log n) without the array-shifting costs that hurt quick/bubble/selection sort on lists.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q34">
+      <p class="q-text"><span class="num-badge">34</span> You are given a large dataset of text documents and need to perform efficient text search operations. Which data structure would be most suitable for this task?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Array</li>
+        <li><span class="letter">B</span> Linked List</li>
+        <li><span class="letter">C</span> Trie</li>
+        <li><span class="letter">D</span> Heap</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Trie</p>
+          <p class="explanation">A trie indexes strings by shared prefixes, making prefix/word lookups over large text collections fast and memory-efficient compared to scanning arrays or lists.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q35">
+      <p class="q-text"><span class="num-badge">35</span> You need to find all possible solutions to the N-WellDev puzzle. In the N-WellDev puzzle, you are given an N x N chessboard, and you need to place N queens on the board in such a way that no two queens threaten each other. Specifically, no two queens should be in the same row, column, or diagonal. Which approach can you use to efficiently solve this problem?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Recursion</li>
+        <li><span class="letter">B</span> Dynamic programming</li>
+        <li><span class="letter">C</span> Divide and conquer</li>
+        <li><span class="letter">D</span> Backtracking</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Backtracking</p>
+          <p class="explanation">Backtracking places queens one row at a time and immediately abandons (backtracks from) any partial placement that already conflicts, which is the standard efficient way to enumerate all N-Queens solutions.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q36">
+      <p class="q-text"><span class="num-badge">36</span> What is the primary purpose of memoization?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> To store intermediate results and avoid redundant calculations in dynamic programming</li>
+        <li><span class="letter">B</span> To sort data in a more efficient way</li>
+        <li><span class="letter">C</span> To improve the accuracy of floating-point calculations</li>
+        <li><span class="letter">D</span> To allocate memory for data structures</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: To store intermediate results and avoid redundant calculations in dynamic programming</p>
+          <p class="explanation">Memoization caches the results of expensive sub-computations so repeated calls with the same inputs are served from cache instead of recomputed.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-design">Design Pattern <span class="cat-tag">Q37–Q41</span></h2>
+
+    <div class="question" id="q37">
+      <p class="q-text"><span class="num-badge">37</span> Which design pattern is used to create an object with a fixed set of properties and optional properties with default values?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Builder Pattern</li>
+        <li><span class="letter">B</span> Adapter Pattern</li>
+        <li><span class="letter">C</span> Command Pattern</li>
+        <li><span class="letter">D</span> Abstract Factory Pattern</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Builder Pattern</p>
+          <p class="explanation">The Builder pattern assembles an object step by step, letting required fields be set explicitly while optional ones fall back to sensible defaults — avoiding telescoping constructors.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q38">
+      <p class="q-text"><span class="num-badge">38</span> What problem does the singleton design pattern solve?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> It ensures that a class has only one instance and provides a global point of access to it</li>
+        <li><span class="letter">B</span> It separates the construction of a complex object from its representation</li>
+        <li><span class="letter">C</span> It defines an interface for creating an object, but leaves the choice of its type to the subclasses</li>
+        <li><span class="letter">D</span> It allows a method to operate on objects of different types</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: It ensures that a class has only one instance and provides a global point of access to it</p>
+          <p class="explanation">That's the textbook definition of Singleton — a single, shared instance reachable from anywhere in the program.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q39">
+      <p class="q-text"><span class="num-badge">39</span> What is the difference between Model-View-Presenter (MVP) and Model-View-ViewModel (MVVM) design patterns?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Presenter can hold reference of View but ViewModel cannot</li>
+        <li><span class="letter">B</span> Presenter can contain Observers but ViewModel cannot</li>
+        <li><span class="letter">C</span> ViewModel can be tested using Unit test but Presenter cannot</li>
+        <li><span class="letter">D</span> None of the above</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Presenter can hold reference of View but ViewModel cannot</p>
+          <p class="explanation">In MVP, the Presenter typically holds a reference to the View (often via an interface) and updates it directly. In MVVM, the ViewModel has no knowledge of the View at all — the View binds to it through data binding — which is the key architectural distinction between the two patterns.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q40">
+      <p class="q-text"><span class="num-badge">40</span> What is the purpose of the "Strategy" pattern in design patterns?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> To provide a way to access elements of an object's internal representation</li>
+        <li><span class="letter">B</span> To allow an object to alter its behavior when its internal state changes</li>
+        <li><span class="letter">C</span> To define a family of algorithms, encapsulate each one, and make them interchangeable</li>
+        <li><span class="letter">D</span> To add responsibilities to objects dynamically without affecting their behavior</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: To define a family of algorithms, encapsulate each one, and make them interchangeable</p>
+          <p class="explanation">Strategy lets you swap an algorithm's implementation at runtime by encapsulating each variant behind a common interface.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q41">
+      <p class="q-text"><span class="num-badge">41</span> In the context of the Decorator Pattern, which statement is true?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> It involves creating duplicate instances of an object to save memory</li>
+        <li><span class="letter">B</span> It provides a unified interface for a set of interfaces in a subsystem</li>
+        <li><span class="letter">C</span> It is primarily used to add new responsibilities to an object dynamically</li>
+        <li><span class="letter">D</span> It involves creating objects based on a prototype instance</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: It is primarily used to add new responsibilities to an object dynamically</p>
+          <p class="explanation">Decorator wraps an object to layer on new behavior/responsibilities at runtime, without modifying the original class or relying on subclassing.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-net">Networking <span class="cat-tag">Q42–Q46</span></h2>
+
+    <div class="question" id="q42">
+      <p class="q-text"><span class="num-badge">42</span> What is the purpose of a subnet mask in IP addressing?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> To identify the unique IP address of a device on a network.</li>
+        <li><span class="letter">B</span> To indicate the network portion of an IP address and the host portion.</li>
+        <li><span class="letter">C</span> To specify the port number for a network service.</li>
+        <li><span class="letter">D</span> To encrypt data transmitted over a network.</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: To indicate the network portion of an IP address and the host portion</p>
+          <p class="explanation">The subnet mask splits an IP address into its network prefix and host identifier, which is what allows routers to determine whether an address is local or needs to be routed elsewhere.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q43">
+      <p class="q-text"><span class="num-badge">43</span> Given the IP address 192.168.2.100 and a subnet mask of 255.255.255.192 (or /26 in CIDR notation), what is the network address for this IP?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 192.168.2.64</li>
+        <li><span class="letter">B</span> 192.168.2.96</li>
+        <li><span class="letter">C</span> 192.168.2.100</li>
+        <li><span class="letter">D</span> 192.168.2.128</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 192.168.2.64</p>
+          <p class="explanation">A /26 mask creates blocks of 64 addresses in the last octet: 0–63, 64–127, 128–191, 192–255. Address .100 falls in the 64–127 block, so the network address is 192.168.2.64.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q44">
+      <p class="q-text"><span class="num-badge">44</span> What is the time complexity of the below code?</p>
+      <pre><code>int a = 0, i = N;
+while (i &gt; 0) {
+    a += i;
+    i /= 2;
+}</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> O(N)</li>
+        <li><span class="letter">B</span> O(Sqrt(N))</li>
+        <li><span class="letter">C</span> O(N / 2)</li>
+        <li><span class="letter">D</span> O(log N)</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: O(log N)</p>
+          <p class="explanation">Each iteration divides i by 2, so the loop runs roughly log₂N times before i reaches 0 — the same shape as binary search's complexity.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q45">
+      <p class="q-text"><span class="num-badge">45</span> What is the default subnet mask for a Class B IP address?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 255.0.0.0</li>
+        <li><span class="letter">B</span> 255.255.0.0</li>
+        <li><span class="letter">C</span> 255.255.255.0</li>
+        <li><span class="letter">D</span> 255.255.255.255</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 255.255.0.0</p>
+          <p class="explanation">Class B addresses reserve the first two octets for the network portion by default, giving the mask 255.255.0.0 (/16).</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q46">
+      <p class="q-text"><span class="num-badge">46</span> Which layer of the OSI model is responsible for logical addressing and routing of data packets?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Data Link Layer</li>
+        <li><span class="letter">B</span> Network Layer</li>
+        <li><span class="letter">C</span> Transport Layer</li>
+        <li><span class="letter">D</span> Application Layer</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Network Layer</p>
+          <p class="explanation">The Network layer (Layer 3, e.g. IP) is responsible for logical addressing and routing packets between different networks.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-math">Simple Math Problems <span class="cat-tag">Q47–Q51</span></h2>
+
+    <div class="question" id="q47">
+      <p class="q-text"><span class="num-badge">47</span> In a right-angled triangle, what is the side opposite the right angle called?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Hypotenuse</li>
+        <li><span class="letter">B</span> Adjacent side</li>
+        <li><span class="letter">C</span> Opposite side</li>
+        <li><span class="letter">D</span> Complementary side</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Hypotenuse</p>
+          <p class="explanation">By definition, the hypotenuse is the side opposite the 90° angle and the longest side of a right triangle.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q48">
+      <p class="q-text"><span class="num-badge">48</span> A bakery sells cakes in three different sizes: small, medium, and large. The ratio of the number of small cakes to medium cakes to large cakes sold in a day is 2:3:5. If they sell a total of 200 cakes in a day, how many medium cakes were sold?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 20</li>
+        <li><span class="letter">B</span> 30</li>
+        <li><span class="letter">C</span> 50</li>
+        <li><span class="letter">D</span> 60</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 60</p>
+          <p class="explanation">The ratio 2:3:5 sums to 10 parts across 200 cakes, so each part = 20 cakes. Medium cakes = 3 parts = 3 × 20 = 60.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q49">
+      <p class="q-text"><span class="num-badge">49</span> A train travels from City A to City B at a constant speed of 60 miles per hour and returns from City B to City A at a constant speed of 40 miles per hour. The total round trip takes 10 hours, including a 1-hour stop at City B. What is the distance between City A and City B?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 160 miles</li>
+        <li><span class="letter">B</span> 400 miles</li>
+        <li><span class="letter">C</span> 216 miles</li>
+        <li><span class="letter">D</span> 220 miles</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 216 miles</p>
+          <p class="explanation">Subtracting the 1-hour stop, actual travel time is 9 hours. If d is the one-way distance, d/60 + d/40 = 9. Multiplying through by 120 gives 2d + 3d = 1080, so 5d = 1080 and d = 216 miles.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q50">
+      <p class="q-text"><span class="num-badge">50</span> If you have a circle with a radius of 5 centimeters, what is its approximate circumference?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 10 cm</li>
+        <li><span class="letter">B</span> 31.4 cm</li>
+        <li><span class="letter">C</span> 25 cm</li>
+        <li><span class="letter">D</span> 15.7 cm</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 31.4 cm</p>
+          <p class="explanation">Circumference = 2πr = 2 × 3.14 × 5 = 31.4 cm.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q51">
+      <p class="q-text"><span class="num-badge">51</span> A shelf has 4 books on history, 5 books on arts, and 3 science books. If one book is taken at random, what is the probability that it is not a history book?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 3/12</li>
+        <li><span class="letter">B</span> 4/12</li>
+        <li><span class="letter">C</span> 8/12</li>
+        <li><span class="letter">D</span> 9/12</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 8/12</p>
+          <p class="explanation">Total books = 4 + 5 + 3 = 12. Non-history books = 5 arts + 3 science = 8, so the probability is 8/12.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-gk">General Knowledge <span class="cat-tag">Q52–Q56</span></h2>
+
+    <div class="question" id="q52">
+      <p class="q-text"><span class="num-badge">52</span> A Reference is:</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> A Alias to an existing variable</li>
+        <li><span class="letter">B</span> A variable that holds a memory address</li>
+        <li><span class="letter">C</span> Alias to an existing variable and holds a memory address</li>
+        <li><span class="letter">D</span> None of the above</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Alias to an existing variable and holds a memory address</p>
+          <p class="explanation">A reference behaves as another name (alias) for an existing variable, and is conventionally understood as being implemented under the hood by holding that variable's memory address.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q53">
+      <p class="q-text"><span class="num-badge">53</span> Which mode will write data to a file even if it doesn't exist?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> w+</li>
+        <li><span class="letter">B</span> r+</li>
+        <li><span class="letter">C</span> a+</li>
+        <li><span class="letter">D</span> Both w+ and a+</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Both w+ and a+</p>
+          <p class="explanation">Both modes create the file if it's missing — <code>w+</code> creates it (or truncates it) for reading and writing, while <code>a+</code> creates it for reading and appending. Only <code>r+</code> requires the file to already exist.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q54">
+      <p class="q-text"><span class="num-badge">54</span> When did the great depression take place?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 1929-1939</li>
+        <li><span class="letter">B</span> 1921-1936</li>
+        <li><span class="letter">C</span> 1952-1968</li>
+        <li><span class="letter">D</span> 1855-1890</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 1929-1939</p>
+          <p class="explanation">The Great Depression began with the 1929 stock market crash and lasted through the 1930s until the onset of WWII-driven recovery.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q55">
+      <p class="q-text"><span class="num-badge">55</span> What is the second law of thermodynamics?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Energy cannot be created or destroyed</li>
+        <li><span class="letter">B</span> For a spontaneous process, the entropy of the universe increases</li>
+        <li><span class="letter">C</span> A perfect crystal at zero Kelvin has zero entropy</li>
+        <li><span class="letter">D</span> If two bodies are individually in equilibrium with a separate third body, then the first two bodies are also in thermal equilibrium with each other</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: For a spontaneous process, the entropy of the universe increases</p>
+          <p class="explanation">That's the second law. (The other options describe the first law — energy conservation, the third law — zero entropy at absolute zero, and the zeroth law — transitive thermal equilibrium, respectively.)</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q56">
+      <p class="q-text"><span class="num-badge">56</span> In computer networking, what does the acronym "LAN" typically stand for?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> Local Area Network</li>
+        <li><span class="letter">B</span> Long Accessible Network</li>
+        <li><span class="letter">C</span> Limited Area Node</li>
+        <li><span class="letter">D</span> Link Authorization Network</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Local Area Network</p>
+          <p class="explanation">LAN refers to a network confined to a small area such as a home, office, or building.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="cat-prog">Programming <span class="cat-tag">Q57–Q64</span></h2>
+
+    <div class="question" id="q57">
+      <p class="q-text"><span class="num-badge">57</span> If this is the condition of a for loop, what is the value of i after the loop ends?</p>
+      <pre><code>for (int i = 0; i &lt;= 4; i++) { printf("I love programming\n"); }</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> 3</li>
+        <li><span class="letter">B</span> 4</li>
+        <li><span class="letter">C</span> 5</li>
+        <li><span class="letter">D</span> 2</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 5</p>
+          <p class="explanation">The loop increments i after each pass and stops as soon as <code>i &lt;= 4</code> is false — that first happens when i becomes 5.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q58">
+      <p class="q-text"><span class="num-badge">58</span> In the following code, what will be printed as the value of i?</p>
+      <pre><code>int i = 0;
+for (i = 0; i &lt;= 9; i++) {
+  System.out.println("Hello there!");
+}
+System.out.println(i);</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> 8</li>
+        <li><span class="letter">B</span> 9</li>
+        <li><span class="letter">C</span> 10</li>
+        <li><span class="letter">D</span> Compilation Error</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 10</p>
+          <p class="explanation">Same logic as Q57: the loop runs while <code>i &lt;= 9</code>, so it exits once i is incremented to 10, and that's the value printed afterward.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q59">
+      <p class="q-text"><span class="num-badge">59</span> What would be the value of the answer variable after the code execution?</p>
+      <pre><code>int answer = 0, arr = {10, 8, 9, 8, 9, 9, 10, 9} // [Hard]
+
+for (int i = 0; i &lt; arr.size(); i++) {
+  answer ^= arr[i];  // ^ stands for bitwise xor
+}</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> 10</li>
+        <li><span class="letter">B</span> 0</li>
+        <li><span class="letter">C</span> 9</li>
+        <li><span class="letter">D</span> 27</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 0</p>
+          <p class="explanation">In {10, 8, 9, 8, 9, 9, 10, 9}, 10 appears twice, 8 appears twice, and 9 appears four times — every value occurs an even number of times. XOR-ing any value with itself yields 0, so the whole expression collapses to 0.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q60">
+      <p class="q-text"><span class="num-badge">60</span> What is the output of the following function?</p>
+      <pre><code>int someMethod(int a) {
+  if (a &gt;= 3) {
+    return a;
+  }
+  return someMethod(a + 1) + someMethod(a + 2);
+}
+
+System.out.println(someMethod(0));</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> 3</li>
+        <li><span class="letter">B</span> 18</li>
+        <li><span class="letter">C</span> 17</li>
+        <li><span class="letter">D</span> 16</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 17</p>
+          <p class="explanation">Unwinding the recursion: someMethod(3) = 3 and someMethod(4) = 4 (base cases), so someMethod(2) = someMethod(3) + someMethod(4) = 3 + 4 = 7. Then someMethod(1) = someMethod(2) + someMethod(3) = 7 + 3 = 10. Finally someMethod(0) = someMethod(1) + someMethod(2) = 10 + 7 = 17.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q61">
+      <p class="q-text"><span class="num-badge">61</span> What will be the output of the following C++ code?</p>
+      <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int array[] = {1, 2, 3, 4, 5};
+    for (int i = 0; i &lt; 5; ++i) {
+        cout &lt;&lt; array[i] &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> 1 2 3 4 5</li>
+        <li><span class="letter">B</span> 5 4 3 2 1</li>
+        <li><span class="letter">C</span> 0 1 2 3 4</li>
+        <li><span class="letter">D</span> 4 3 2 1 0</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 1 2 3 4 5</p>
+          <p class="explanation">The loop simply walks the array from index 0 to 4 and prints each value in order, so it prints exactly what was stored: 1 2 3 4 5.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q62">
+      <p class="q-text"><span class="num-badge">62</span> What type of function is used here?</p>
+      <pre><code>int fibonacci(int n) {
+    if (n &lt;= 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}</code></pre>
+      <ul class="choices">
+        <li><span class="letter">A</span> Pure function</li>
+        <li><span class="letter">B</span> Recursive function</li>
+        <li><span class="letter">C</span> Curried function</li>
+        <li><span class="letter">D</span> Abstract function</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: Recursive function</p>
+          <p class="explanation">fibonacci() calls itself with smaller arguments (n-1 and n-2) to compute its result, which is the defining trait of a recursive function.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q63">
+      <p class="q-text"><span class="num-badge">63</span> If the marked price of 30 articles is equal to selling price of 40 articles, then find the % Discount?</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 25%</li>
+        <li><span class="letter">B</span> 33.33%</li>
+        <li><span class="letter">C</span> 75%</li>
+        <li><span class="letter">D</span> 20%</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 25%</p>
+          <p class="explanation">30 × MP = 40 × SP, so MP/SP = 4/3. Discount % = (MP − SP) / MP × 100 = (1 − SP/MP) × 100 = (1 − 3/4) × 100 = 25%.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="question" id="q64">
+      <p class="q-text"><span class="num-badge">64</span> 0.28, 0.56, 1.68, __</p>
+      <ul class="choices">
+        <li><span class="letter">A</span> 2.68</li>
+        <li><span class="letter">B</span> 6.72</li>
+        <li><span class="letter">C</span> 7.72</li>
+        <li><span class="letter">D</span> None</li>
+      </ul>
+      <details class="answer-drop">
+        <summary>Show answer</summary>
+        <div class="drop-body">
+          <p class="correct-chip">Correct answer: 6.72</p>
+          <p class="explanation">Each term is the previous term multiplied by an increasing integer: 0.28 × 2 = 0.56, 0.56 × 3 = 1.68, so the next step is 1.68 × 4 = 6.72.</p>
+        </div>
+      </details>
+    </div>
+
+    <footer>
+      Reconstructed answer key with original explanations — the source document contained questions only, with no answers marked.<br>
+      <a href="#top">↑ Back to top</a>
+    </footer>
+
+  </div>
+</div>
+
+<a id="top-link" href="#top">↑ top</a>
